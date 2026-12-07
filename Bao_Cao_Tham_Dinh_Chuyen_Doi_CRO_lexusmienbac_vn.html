@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Thẩm Định Hiệu Suất Chuyển Đổi (CRO) — lexusmienbac.vn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --muted: #64748B;
+      --emerald: #01A915;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum';
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Bar / Header */
+    .report-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald-dark);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .report-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .report-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 760px;
+    }
+
+    .report-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .report-meta-row span strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    /* Executive Summary 4 Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card.danger {
+      border-top: 4px solid var(--red);
+    }
+
+    .kpi-card.warn {
+      border-top: 4px solid var(--amber);
+    }
+
+    .kpi-card.brand {
+      border-top: 4px solid var(--emerald);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .kpi-value.red { color: var(--red); }
+    .kpi-value.amber { color: var(--amber); }
+    .kpi-value.green { color: var(--green); }
+
+    .kpi-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-size: 14px;
+      font-weight: 800;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Alert Banner */
+    .blocker-box {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .blocker-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .blocker-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .blocker-list li {
+      margin-bottom: 8px;
+    }
+
+    .blocker-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Grid helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .sub-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .sub-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .clean-list li {
+      margin-bottom: 7px;
+    }
+
+    .clean-list li strong {
+      color: var(--text);
+    }
+
+    /* Pill Tag (meaningful status only) */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #F1F5F9;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Score Bars */
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillar-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: var(--surface);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pillar-score {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bar-red { background: var(--red); }
+    .bar-amber { background: var(--amber); }
+    .bar-green { background: var(--green); }
+
+    .pillar-detail {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+
+    .good-box {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-secondary);
+    }
+
+    .bad-box {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-secondary);
+    }
+
+    .good-box strong { color: var(--green); display: block; margin-bottom: 4px; font-size: 12.5px; text-transform: uppercase; }
+    .bad-box strong { color: var(--red); display: block; margin-bottom: 4px; font-size: 12.5px; text-transform: uppercase; }
+
+    /* Before -> After Audit Cards */
+    .case-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 22px;
+      background: var(--surface);
+    }
+
+    .case-header {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .case-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .compare-col {
+      padding: 20px;
+    }
+
+    .compare-col.before {
+      border-right: 1px solid var(--border);
+      background: #FFFDFD;
+    }
+
+    .compare-col.after {
+      background: #FAFFFC;
+    }
+
+    .col-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .col-label.before { color: var(--red); }
+    .col-label.after { color: var(--emerald-dark); }
+
+    .copy-box {
+      background: var(--surface);
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid var(--emerald);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .copy-box .copy-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* Evidence Screenshots Gallery */
+    .evidence-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .shot-thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #E2E8F0;
+    }
+
+    .shot-cap {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shot-zoom-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Blueprint Steps */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .bp-step {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--bg);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .bp-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bp-badge.ads { background: var(--emerald); }
+    .bp-badge.seo { background: #475569; }
+
+    .bp-content h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bp-content p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Roadmap 2 Options */
+    .option-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-card.recommended {
+      border: 2px solid var(--emerald);
+      background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 90px);
+    }
+
+    .option-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .option-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checklist li strong { color: var(--text); }
+
+    /* Footer */
+    .report-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 9999;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #FFFFFF;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 92vw;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .lightbox-close {
+      background: #FFFFFF;
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Mobile 360px - 900px */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .pillar-detail, .compare-grid, .blueprint-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-col.before {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container { padding: 14px 12px 44px; }
+      .report-header, .section { padding: 18px 16px; }
+      .kpi-grid { grid-template-columns: 1fr; gap: 12px; }
+      .kpi-value { font-size: 24px; }
+      .section-title { font-size: 17px; }
+      .btn-print { width: 100%; justify-content: center; }
+    }
+
+    /* Print A4 PDF */
+    @media print {
+      body { background: #FFFFFF; font-size: 12px; }
+      .container { max-width: 100%; padding: 0; }
+      .btn-print, .lightbox, .shot-zoom-btn { display: none !important; }
+      .report-header, .kpi-card, .section, .case-block, .pillar-item, .option-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .section { page-break-inside: auto; }
+      .shot-thumb { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- PHẦN 1: HEADER & 4 Ô TÓM TẮT ĐIỀU HÀNH -->
+    <header class="report-header">
+      <div>
+        <div class="header-meta">Thẩm Định Hiệu Suất Chuyển Đổi Trang Đích (CRO) · Website × Google Ads</div>
+        <h1 class="report-title">Báo Cáo Đánh Giá Tỷ Lệ Chuyển Đổi — lexusmienbac.vn</h1>
+        <p class="report-subtitle">
+          Phân tích thực tế khả năng giữ chân khách mua xe sang và tạo cuộc gọi/Zalo/lịch lái thử từ quảng cáo Google Search trên 3 trang đích trọng yếu: Trang chủ (<code>/</code>), Trang dòng xe chủ lực (<code>/lexus-rx</code>) và Trang đăng ký lái thử (<code>/lai-thu</code>).
+        </p>
+        <div class="report-meta-row">
+          <span><strong>Tên miền:</strong> lexusmienbac.vn</span>
+          <span><strong>Ngày kiểm tra:</strong> 05/12/2026</span>
+          <span><strong>Chế độ chấm:</strong> Website Gộp (Vừa chạy Google Ads + Vừa nuôi SEO)</span>
+          <span><strong>Thiết bị kiểm chứng:</strong> Mobile (390×844) &amp; Desktop (1440×900)</span>
+        </div>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()">In / Xuất PDF A4</button>
+    </header>
+
+    <section class="kpi-grid" aria-label="Chỉ số tổng quan">
+      <div class="kpi-card danger">
+        <div class="kpi-label">Tổng điểm Chuyển đổi</div>
+        <div class="kpi-value red">38 / 100</div>
+        <p class="kpi-desc">Mức yếu so với mặt bằng quảng cáo xe Lexus tại Hà Nội. Nhiều điểm rớt khách ngay trên điện thoại.</p>
+      </div>
+      <div class="kpi-card danger">
+        <div class="kpi-label">Trạng thái chạy Google Ads</div>
+        <div class="kpi-value red" style="font-size:20px; line-height:1.3;">Cần xử lý trước khi chạy</div>
+        <p class="kpi-desc">Chưa nên đổ ngân sách lớn khi chưa gỡ 3 điểm nghẽn chí mạng về tốc độ, đo lường và chính sách.</p>
+      </div>
+      <div class="kpi-card danger">
+        <div class="kpi-label">Tốc độ Mobile có ?gclid</div>
+        <div class="kpi-value red">6,0s – 7,4s</div>
+        <p class="kpi-desc">Trang chủ tải 6,00s (lần đầu 13,28s); trang Lexus RX tải 7,44s. Vượt ngưỡng an toàn dưới 3 giây.</p>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">Điểm nghẽn ưu tiên</div>
+        <div class="kpi-value amber">3 Chí mạng · 5 Cao</div>
+        <p class="kpi-desc">0 form ở trang chủ &amp; trang xe, mất nút menu điện thoại, 3 bộ GTM chạy chồng, 3 link chính sách rỗng.</p>
+      </div>
+    </section>
+
+    <!-- CỔNG 5 ĐIỂM LIỆT -->
+    <div class="blocker-box">
+      <h2 class="blocker-title">3 Điểm Nghẽn Chí Mạng Cần Gỡ Bỏ Ngay Để Tránh Lãng Phí Ngân Sách Quảng Cáo</h2>
+      <ul class="blocker-list">
+        <li><strong>Tốc độ mở trang từ quảng cáo vượt 4 giây trên điện thoại:</strong> Trang chưa bật bộ nhớ đệm trang (Cache), phản hồi máy chủ (TTFB) mất 1,36–2,66 giây. Khi gắn mã <code>?gclid</code> (mã đánh dấu lượt nhấp từ Google Ads), trang chủ nặng 7,19 MB mất <strong>6,00 giây</strong> và trang <code>/lexus-rx</code> mất <strong>7,44 giây</strong> để tải xong — khách dễ thoát ngay trước khi thấy giá xe.</li>
+        <li><strong>Đo lường chuyển đổi bị chạy chồng 3 lớp:</strong> Website đang gắn cùng lúc <strong>3 bộ Google Tag Manager</strong> (<code>GTM-MS6F65QT</code>, <code>GTM-MKCT9RJJ</code>, <code>GTM-W9CXJKPC</code>). Thực đo mạng cho thấy mỗi lượt mở trang bắn ra <strong>3 tín hiệu GA4 trùng lặp</strong> và <strong>22–32 yêu cầu Google Ads</strong>, dễ làm sai lệch dữ liệu đếm khách liên hệ và kéo chậm tốc độ tải.</li>
+        <li><strong>Thiếu trang Chính sách bảo mật thật &amp; Địa chỉ ở chân trang:</strong> 3 dòng <em>"Sơ đồ trang | Chính sách và điều khoản | Chính sách bảo mật"</em> ở chân trang đều là <strong>liên kết rỗng</strong> (bấm không mở ra trang nào). Chân trang cũng thiếu địa chỉ showroom vật lý — dễ bị hệ thống kiểm duyệt Google Ads cảnh báo minh bạch khi thu thập SĐT khách hàng.</li>
+      </ul>
+    </div>
+
+    <!-- PHẦN 2: THƯỚC ĐO KHÁCH HÀNG & VỊ THẾ CẠNH TRANH -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">1</span>Thước Đo Khách Hàng &amp; Vị Thế So Với 3 Đối Thủ Cùng Ngành</h2>
+        <span class="section-note">Đặc thù Lexus: Chính sách 1 giá toàn quốc — Khách quyết định gọi nhờ sự minh bạch &amp; tốc độ phục vụ</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3>5 Nhóm Nhu Cầu Khách Gõ Trên Google</h3>
+          <ul class="clean-list">
+            <li><strong>Tìm giá lăn bánh cụ thể:</strong> <em>"giá xe Lexus RX350h lăn bánh Hà Nội"</em>, <em>"bảng giá xe Lexus 2026"</em>.</li>
+            <li><strong>Tìm theo dòng xe chủ lực:</strong> <em>"Lexus ES350h"</em>, <em>"Lexus NX350h"</em>, <em>"Lexus GX550"</em>, <em>"Lexus LX600"</em>, <em>"Lexus LM500h"</em>.</li>
+            <li><strong>Tìm đại lý &amp; địa điểm:</strong> <em>"Lexus Thăng Long Phạm Hùng"</em>, <em>"đại lý Lexus chính hãng miền Bắc"</em>.</li>
+            <li><strong>Tìm xe sẵn &amp; lái thử:</strong> <em>"đăng ký lái thử Lexus Hà Nội"</em>, <em>"Lexus RX350h có xe giao ngay không"</em>.</li>
+            <li><strong>Tìm phương án tài chính:</strong> <em>"mua xe Lexus trả góp ngân hàng"</em>, <em>"đổi xe cũ lấy Lexus mới"</em>.</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <h3>4 Rào Cản Tâm Lý Phút Chót Của Khách Mua Xe 2,3 – 10 Tỷ</h3>
+          <ul class="clean-list">
+            <li><strong>Ngại bị làm phiền cuộc gọi:</strong> Doanh nhân, lãnh đạo thường họp nhiều. Họ muốn xem bảng giá lăn bánh rõ ràng hoặc nhận file PDF qua Zalo trước khi nghe máy.</li>
+            <li><strong>Sợ chờ xe quá lâu (3–6 tháng):</strong> Không biết phiên bản và màu nội/ngoại thất mình thích có sẵn tại Showroom hay phải đặt chờ bao lâu.</li>
+            <li><strong>Sợ báo giá mập mờ &amp; chênh lệch chi phí:</strong> Muốn biết chính xác tổng tiền lăn bánh biển Hà Nội (12% trước bạ + 20 triệu biển) và biển Tỉnh (10%) mà không phát sinh phụ phí ẩn.</li>
+            <li><strong>Phân vân giữa các phiên bản:</strong> Chênh 790 triệu giữa RX350h Premium (3,35 tỷ) và Luxury (4,14 tỷ) khác nhau cụ thể những trang bị đáng tiền nào?</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:22px 0 6px; font-size:16px; font-weight:800;">Đối Chiếu Trực Tiếp Với 3 Trang Đối Thủ Cùng Nhắm Khách Lexus Miền Bắc</h3>
+      <p style="margin:0 0 8px; font-size:13.5px; color:var(--text-secondary);">Khi khách gõ Google và mở cùng lúc 4 trang web để tham khảo, sự khác biệt về tốc độ và tiện ích để lại thông tin quyết định ai nhận được cuộc gọi trước.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí so sánh</th>
+              <th>lexusmienbac.vn (Trang hiện tại)</th>
+              <th>lexusphamhung.vn</th>
+              <th>lexus-hanoi.vn</th>
+              <th>lexus-mienbac.vn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tốc độ máy chủ có ?gclid (TTFB)</strong></td>
+              <td><span class="tag tag-red">1.364 – 2.110 ms</span><br/><small>Chưa bật Page Cache</small></td>
+              <td><span class="tag tag-green">63 ms</span><br/><small>Có LiteSpeed Cache</small></td>
+              <td><span class="tag tag-amber">791 ms</span><br/><small>Tốc độ khá</small></td>
+              <td><span class="tag tag-green">87 ms</span><br/><small>Có LiteSpeed Cache</small></td>
+            </tr>
+            <tr>
+              <td><strong>Form nhận báo giá ở Trang chủ</strong></td>
+              <td><span class="tag tag-red">0 Form</span><br/><small>Trang /lexus-rx cũng 0 Form</small></td>
+              <td><span class="tag tag-green">3 Form (2–3 ô)</span><br/><small>Có chọn dòng xe, bàn phím số</small></td>
+              <td><span class="tag tag-green">2 Form (2–3 ô)</span><br/><small>Tên, SĐT, Dòng xe quan tâm</small></td>
+              <td><span class="tag tag-green">1 Form (4 ô)</span><br/><small>Có sẵn ô xe báo giá</small></td>
+            </tr>
+            <tr>
+              <td><strong>Điểm nhấn Offer giữ chân khách</strong></td>
+              <td>Chỉ liệt kê giá niêm yết (thiếu giá lăn bánh &amp; trả góp nổi bật)</td>
+              <td><em>"Trả góp đến 85% · Đặt lịch lái thử, nhận giá trong ngày"</em></td>
+              <td><em>"Chính sách bán hàng mở · Trả góp đến 85%"</em></td>
+              <td>Liệt kê rõ từng phiên bản kèm video đánh giá trực quan</td>
+            </tr>
+            <tr>
+              <td><strong>Tín hiệu tin cậy &amp; thương hiệu</strong></td>
+              <td>Nhắc tên TVBH ở sâu trong bài viết; chân trang thiếu địa chỉ</td>
+              <td>Nổi bật hình ảnh TVBH <em>Mr Tuấn Anh</em> + chỉ đường Maps</td>
+              <td>Cấu trúc 1 thẻ H1 gọn gàng, 2 kênh Zalo &amp; Gọi điện đồng bộ</td>
+              <td>Cấu trúc 1 thẻ H1 rõ ràng, 1 GTM duy nhất gọn nhẹ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PHẦN 3: BẢNG ĐIỂM CHI TIẾT 7 TRỤ CỘT (20 TIÊU CHÍ) -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">2</span>Bảng Điểm Chi Tiết 7 Trụ Cột Chuyển Đổi (Thang 100 Điểm)</h2>
+        <span class="section-note">Bao phủ trọn bộ 20 tiêu chí thực chiến · Chế độ Website Gộp Ads + SEO</span>
+      </div>
+
+      <div class="pillar-list">
+        <!-- Nhóm 1 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 1: Độ khớp 5 giây đầu, Thị giác &amp; Quét mắt 10 giây (Tiêu chí 1–3)</div>
+            <div class="pillar-score" style="color:var(--red);">6 / 15 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:40%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Có URL riêng cho từng dòng xe (ES, RX, NX, GX, LX, LM). Không lạm dụng popup giả hay đồng hồ đếm ngược phản cảm.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              Màn hình đầu trang chủ Mobile chỉ hiện khẩu hiệu chung chung <em>"Tầm cao tinh tế"</em>, chữ trắng chói đè lên xe sáng. Trang <code>/lexus-rx</code> đặt tiêu đề H1 chỉ có 2 chữ <code>RX</code>, H1 thứ hai lỗi thời <code>GIÁ BÁN LEXUS 350h THÁNG 3/ 2026</code>. Menu Desktop bị trùng 2 mục <code>MPV ▼</code> cạnh nhau.
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 2 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 2: Sức mạnh Offer, Tự chọn phiên bản &amp; So kè Đối thủ (Tiêu chí 4–6)</div>
+            <div class="pillar-score" style="color:var(--red);">8 / 20 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:40%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Công khai giá niêm yết 2026 đầy đủ các dòng xe. Nêu rõ chính sách bảo hành 5 năm không giới hạn km và gói bảo dưỡng 3 năm/60.000 km.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              Thiếu hoàn toàn <strong>bảng dự tính giá lăn bánh Hà Nội/Tỉnh</strong> và ước tính trả góp. Trang chủ ghi <strong>mâu thuẫn 90 triệu đồng</strong> cho NX350 F-Sport (2,98 tỷ ở trên vs 2,89 tỷ ở dưới). Trang <code>/lexus-rx</code> dùng cùng 1 ảnh cho bản 3,35 tỷ và 4,14 tỷ mà không giải thích khác biệt trang bị.
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 3 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 3: Bằng chứng Niềm tin, Ảnh/Video bán hàng &amp; Gỡ nỗi sợ phút chót (Tiêu chí 7–9)</div>
+            <div class="pillar-score" style="color:var(--red);">6 / 15 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:40%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Trang chủ có nhúng video đánh giá xe; trang RX có nêu thời gian đặt hàng 1–2 tháng và địa điểm bảo dưỡng chính hãng toàn quốc.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              Không có ảnh bàn giao xe thực tế cho khách, không có đánh giá thật hay ảnh chân dung tư vấn bán hàng. Toàn bộ 39–50 ảnh không có dòng chú thích chốt ý; thiếu cam kết <em>"Đúng giá niêm yết – Không ép phụ kiện – Bảo mật SĐT"</em> và thiếu hoàn toàn mục Hỏi đáp (FAQ).
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 4 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 4: Kênh liên hệ đúng tệp, Bối cảnh địa điểm &amp; Bước đệm (Tiêu chí 10–12)</div>
+            <div class="pillar-score" style="color:var(--amber);">9 / 15 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-amber" style="width:60%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Có đủ Zalo, Gọi điện, Messenger và chỉ đường Google Maps. Trong bài viết RX có mốc định vị tốt (đối diện Keangnam Landmark 72) và chân trang có giờ mở cửa 8:00–18:00.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              <strong>Chân trang toàn web thiếu địa chỉ Showroom</strong>. Nút <em>"Nhắn tin SMS"</em> màu cam lỗi thời không hợp tệp khách xe sang. Thiếu nút bước đệm nhẹ như <em>"Nhận file giá lăn bánh PDF qua Zalo"</em> hay <em>"Xem màu xe có sẵn tháng này"</em>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 5 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 5: Vi trải nghiệm Form, Sau cú bấm &amp; Chuyển giao cho Sale (Tiêu chí 13–15)</div>
+            <div class="pillar-score" style="color:var(--red);">2 / 10 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:20%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Nút gọi điện <code>tel:</code> và Zalo hoạt động trực tiếp trên điện thoại; ô SĐT ở trang <code>/lai-thu</code> có định dạng bàn phím số.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              <strong>Trang chủ và trang <code>/lexus-rx</code> không có bất kỳ Form nào.</strong> Form <code>/lai-thu</code> bắt nhập 6 ô (bắt buộc cả Email, hỏi Tên công ty, Tiêu đề), <strong>thiếu ô chọn dòng xe</strong> và bị <strong>lỗi kỹ thuật trùng mã trường dữ liệu (<code>text-830</code>)</strong> làm ghi đè thông tin khi khách gửi. Không có tùy chọn kênh phản hồi (Zalo/Gọi) và kịch bản đón khách sau 18h.
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 6 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 6: Mobile UX, Cô lập lối thoát &amp; Cấu trúc "Trên Ads – Dưới SEO" (Tiêu chí 16–17)</div>
+            <div class="pillar-score" style="color:var(--red);">5 / 15 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:33.3%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Giao diện điện thoại không bị tràn ngang (390px/390px). Đã có thanh liên hệ bám đáy màn hình tiện bấm bằng ngón cái.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              <strong>Mất hoàn toàn nút Menu trên điện thoại</strong> (khách vào trang RX không thể chuyển sang xem ES, NX hay Lái thử). Thanh 5 nút nổi màu sắc cầu vồng che mất chữ nội dung và dòng chân trang. Trang quá dài (16.918 – 18.191 px, khoảng 20 màn hình) do không thu gọn phần bài SEO bằng hộp đóng/mở (Accordion).
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 7 -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <div class="pillar-name">Nhóm 7: Tốc độ tải (?gclid), Chính sách Google Ads &amp; Đo lường (Tiêu chí 18–20)</div>
+            <div class="pillar-score" style="color:var(--red);">2 / 10 điểm</div>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-red" style="width:20%;"></div></div>
+          <div class="pillar-detail">
+            <div class="good-box">
+              <strong>Điểm đã làm tốt</strong>
+              Nội dung bán hàng không chứa từ ngữ bị cấm của chính sách Google Ads; đã gắn mã chuyển đổi Google Ads cơ bản.
+            </div>
+            <div class="bad-box">
+              <strong>Điểm đang làm rớt khách</strong>
+              <strong>Dính 3 Điểm liệt:</strong> (1) Tốc độ tải Mobile có <code>?gclid</code> mất 6,00–7,44 giây do thiếu Page Cache; (2) 3 bộ GTM chạy song song gây bắn 3 tín hiệu GA4 trùng lặp; (3) 3 link Chính sách bảo mật &amp; Điều khoản ở chân trang đều rỗng; chưa cài Microsoft Clarity để đo hành vi bấm.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 4: PHẪU THUẬT ĐIỂM NGHẼN THỰC TẾ & ĐỀ XUẤT VIẾT LẠI MẪU -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">3</span>Phẫu Thuật Điểm Nghẽn Thực Tế &amp; Mẫu Viết Lại (Trước → Sau)</h2>
+        <span class="section-note">Nhấp vào từng ảnh chụp thực tế để phóng to sắc nét</span>
+      </div>
+
+      <!-- CASE 1 -->
+      <article class="case-block">
+        <div class="case-header">
+          <h3>Điểm nghẽn 1: Màn hình đầu Trang chủ &amp; Trang Lexus RX thiếu thông điệp chốt khách, sai lệch giá và chữ khó đọc</h3>
+          <span class="tag tag-red">Ưu tiên #1 · Tác động trực tiếp tỷ lệ ở lại trang</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col before">
+            <span class="col-label before">Hiện trạng đang làm rớt khách</span>
+            <ul class="clean-list">
+              <li><strong>Trang chủ Mobile:</strong> Chỉ hiển thị <em>"Tầm cao tinh tế"</em> và nút <em>"KHÁM PHÁ ES"</em> đè lên nền sáng. Không nói rõ Đại lý Lexus Thăng Long Hà Nội, không có nút nhận báo giá lăn bánh.</li>
+              <li><strong>Menu Desktop bị lỗi hiển thị:</strong> Xuất hiện <strong>2 mục <code>MPV ▼</code> đứng sát nhau</strong> (mục thứ 2 thực tế dẫn vào trang xe Hybrid).</li>
+              <li><strong>Trang <code>/lexus-rx</code>:</strong> Tiêu đề H1 đầu tiên chỉ có 2 chữ <code>RX</code>. Bản Premium (3,35 tỷ) và Luxury (4,14 tỷ) dùng chung 1 bức ảnh, không ghi khác biệt. Tiêu đề bên dưới bị lỗi thiếu tên xe và cũ thời gian (<code>GIÁ BÁN LEXUS 350h THÁNG 3/ 2026</code>), nhiều lỗi chính tả (<code>Hài Phòng</code>, <code>đẩy đủ</code>, <code>Tubor</code>).</li>
+              <li><strong>Mâu thuẫn giá 90 triệu đồng:</strong> Trên cùng Trang chủ, giá NX350 F-Sport ghi <code>2,98 tỷ</code> ở khối trên nhưng ghi <code>2,89 tỷ</code> ở phần bảng giá phía dưới.</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <span class="col-label after">Phương án tối ưu &amp; Câu chữ viết lại mẫu</span>
+            <div class="copy-box">
+              <div class="copy-title">Mẫu Màn hình đầu cho Trang /lexus-rx (Mobile &amp; Desktop):</div>
+              <strong>H1:</strong> Bảng Giá Lexus RX350h &amp; RX500h 2026 Chính Hãng Tại Hà Nội<br/>
+              <strong>Phụ đề:</strong> Giá niêm yết từ <strong>3,35 tỷ VNĐ</strong> · Nhập khẩu Nhật Bản · Bảo hành 5 năm không giới hạn km · Hỗ trợ giao xe &amp; lái thử tận nhà.<br/>
+              <strong>2 Nút hành động gọn (2–4 từ):</strong> <code>Tính giá lăn bánh</code> (chính) · <code>Hỏi xe giao ngay</code> (phụ).<br/>
+              <strong>Dòng cam kết ngay dưới nút:</strong> <em>Cam kết đúng 100% giá niêm yết chính hãng — Bảo mật tuyệt đối SĐT.</em>
+            </div>
+            <div class="copy-box">
+              <div class="copy-title">Khối "Tự chọn phiên bản" thay cho 2 ảnh giống nhau:</div>
+              Đặt thẻ so sánh ngắn 3 dòng dưới mỗi bản: <strong>RX350h Premium (3,35 tỷ)</strong> — <em>Phổ biến nhất, đầy đủ gói an toàn LSS+3</em> vs <strong>RX350h Luxury (4,14 tỷ)</strong> — <em>Thêm ghế da Semi-Aniline, 21 loa Mark Levinson, cửa sổ trời toàn cảnh</em>. Kèm nút <code>Nhận giá lăn bánh</code> dưới mỗi bản.
+            </div>
+          </div>
+        </div>
+        <div class="evidence-strip">
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/01_trang_chu_mobile_man_hinh_dau.png', 'Trang chủ Mobile: Mất nút Menu trên góc, chữ trắng đè lên nền sáng, thanh 5 nút cầu vồng')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/01_trang_chu_mobile_man_hinh_dau.png" alt="Trang chủ Mobile màn hình đầu" />
+            <div class="shot-cap"><span>Trang chủ Mobile (390px)</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/02_trang_chu_desktop_man_hinh_dau.png', 'Trang chủ Desktop: Menu lặp 2 mục MPV cạnh nhau, chữ trắng đè trực tiếp lên mũi xe LX600 sáng')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/02_trang_chu_desktop_man_hinh_dau.png" alt="Trang chủ Desktop màn hình đầu" />
+            <div class="shot-cap"><span>Trang chủ Desktop (1440px)</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/05_trang_lexus_rx_mobile_man_hinh_dau.png', 'Trang /lexus-rx Mobile: H1 chỉ có 2 chữ RX, 2 phiên bản chênh 790 triệu dùng cùng 1 ảnh và không có nút hành động')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/05_trang_lexus_rx_mobile_man_hinh_dau.png" alt="Trang Lexus RX Mobile màn hình đầu" />
+            <div class="shot-cap"><span>Trang /lexus-rx Mobile</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/06_trang_lexus_rx_mobile_bang_gia.png', 'Trang /lexus-rx Mobile: Tiêu đề lỗi thời Tháng 3/2026, thiếu dấu cách sau dấu hai chấm, nút gọi che chữ ưu đãi')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/06_trang_lexus_rx_mobile_bang_gia.png" alt="Trang Lexus RX Mobile bảng giá" />
+            <div class="shot-cap"><span>Nội dung giá /lexus-rx</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 2 -->
+      <article class="case-block">
+        <div class="case-header">
+          <h3>Điểm nghẽn 2: Đứt gãy hoàn toàn luồng để lại thông tin — 0 Form trên trang xe &amp; Form lái thử 6 ô bị lỗi kỹ thuật</h3>
+          <span class="tag tag-red">Ưu tiên #1 · Mất 60–70% khách ngại gọi trực tiếp</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col before">
+            <span class="col-label before">Hiện trạng đang làm rớt khách</span>
+            <ul class="clean-list">
+              <li><strong>Trang chủ &amp; Trang <code>/lexus-rx</code> có 0 Form:</strong> Khách xem xe vào buổi tối hoặc đang trong giờ họp muốn nhận bảng tính lăn bánh qua Zalo hoàn toàn không có chỗ điền thông tin.</li>
+              <li><strong>Trang <code>/lai-thu</code> thiếu H1 và hỏi 6 ô không liên quan:</strong> Bắt buộc điền cả <code>Email</code>, hỏi <code>Tên công ty</code>, <code>Tiêu đề</code>, <code>Thông điệp</code> nhưng lại <strong>không có ô chọn Dòng xe muốn lái thử</strong>.</li>
+              <li><strong>Lỗi kỹ thuật làm mất dữ liệu khách gửi:</strong> Hai ô <em>Tên công ty</em> và <em>Tiêu đề</em> dùng trùng cùng 1 mã trường (<code>name="text-830"</code>), khiến dữ liệu khách nhập bị ghi đè khi bấm gửi.</li>
+              <li><strong>Thẩm mỹ nút bấm lệch phân khúc:</strong> Nút <code>GỬI ĐI</code> màu đỏ viền đen nằm lệch trái, dòng hotline bên dưới bị thanh gọi điện nổi che ngang mặt chữ.</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <span class="col-label after">Phương án tối ưu &amp; Mẫu Form chuẩn khách xe sang</span>
+            <div class="copy-box">
+              <div class="copy-title">Form Nhận Báo Giá Lăn Bánh / Lái Thử (Đặt ngay ở Màn hình 3 trên mọi trang xe):</div>
+              <strong>Tiêu đề Form:</strong> Nhận Bảng Tính Lăn Bánh &amp; Lịch Xe Giao Ngay (Gửi Trong 5 Phút)<br/>
+              <strong>Chỉ 4 trường 1 chạm:</strong><br/>
+              1. <strong>Chọn dòng xe &amp; phiên bản</strong> (Dropdown chọn sẵn theo trang đang xem, ví dụ: <em>Lexus RX350h Luxury</em>).<br/>
+              2. <strong>Khu vực đăng ký biển số</strong> (1 chạm: <code>Hà Nội 12%</code> · <code>Tỉnh 10%</code>).<br/>
+              3. <strong>Số điện thoại / Zalo</strong> (bàn phím số <code>type="tel"</code>) + <strong>Họ tên</strong>.<br/>
+              4. <strong>Hình thức nhận phản hồi:</strong> <code>Gửi PDF qua Zalo</code> (Mặc định) · <code>Gọi tư vấn ngay</code>.<br/>
+              <strong>Nút CTA toàn chiều rộng (màu đen sang trọng hoặc xanh Emerald):</strong> <code>Nhận báo giá ngay</code><br/>
+              <strong>Ghi chú ngoài giờ (sau 18h00):</strong> <em>Yêu cầu ngoài giờ hành chính sẽ được chuyên viên phản hồi qua Zalo ngay lúc 08:00 sáng hôm sau.</em>
+            </div>
+          </div>
+        </div>
+        <div class="evidence-strip">
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/07_trang_lai_thu_mobile_form.png', 'Trang /lai-thu Mobile: Không có H1, hỏi 6 ô (bắt buộc Email, Tên công ty, Tiêu đề), thiếu ô chọn dòng xe, nút GỬI ĐI đỏ viền đen lệch trái, chữ cuối bị che')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/07_trang_lai_thu_mobile_form.png" alt="Trang đăng ký lái thử Mobile" />
+            <div class="shot-cap"><span>Form /lai-thu thực tế trên Mobile</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/03_trang_chu_mobile_bang_gia.png', 'Trang chủ Mobile: Danh sách xe dài nhưng không có nút Nhận báo giá lăn bánh hay Form đăng ký nhanh ngay cạnh bảng giá')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/03_trang_chu_mobile_bang_gia.png" alt="Trang chủ Mobile bảng giá" />
+            <div class="shot-cap"><span>Khối bảng giá Trang chủ (0 Form)</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 3 -->
+      <article class="case-block">
+        <div class="case-header">
+          <h3>Điểm nghẽn 3: Mất nút Menu Mobile, Thanh nổi 5 nút che chữ &amp; Chân trang thiếu địa chỉ / link chính sách rỗng</h3>
+          <span class="tag tag-red">Ưu tiên #1 · Ảnh hưởng trực tiếp uy tín &amp; duyệt quảng cáo</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col before">
+            <span class="col-label before">Hiện trạng đang làm rớt khách</span>
+            <ul class="clean-list">
+              <li><strong>Mất nút Menu trên điện thoại:</strong> Thanh đầu trang Mobile chỉ có duy nhất Logo Lexus. Khách bấm quảng cáo vào trang RX không thể mở menu để xem dòng xe khác hay bấm sang Lái thử.</li>
+              <li><strong>Thanh liên hệ nổi 5 nút gây rối &amp; che chữ:</strong> Gồm cả nút <em>"Nhắn tin SMS"</em> màu cam lỗi thời; nút gọi xanh lá trồi cao che đè lên văn bản và dòng chân trang.</li>
+              <li><strong>Chân trang thiếu địa chỉ &amp; ô Facebook lỗi trống đen:</strong> Khách kéo xuống cuối trang không thấy địa chỉ Showroom Ngã tư Phạm Hùng &amp; Dương Đình Nghệ.</li>
+              <li><strong>3 liên kết chính sách là link rỗng (<code>href=""</code>):</strong> Bấm vào <em>Chính sách bảo mật thông tin cá nhân</em> không mở ra trang nào. Dòng <em>© Bản quyền thuộc về Lexus Việt Nam</em> nên điều chỉnh đúng vai trò Đại lý ủy quyền để tránh rủi ro kiểm duyệt quảng cáo.</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <span class="col-label after">Phương án tối ưu đề xuất</span>
+            <div class="copy-box">
+              <div class="copy-title">1. Khôi phục Header Mobile &amp; Tinh gọn Thanh nổi (3 nút chuẩn xe sang):</div>
+              • <strong>Header Mobile:</strong> Hiển thị rõ nút <code>Menu ☰</code> bên phải Logo kèm nút gọi nhanh nhỏ gọn.<br/>
+              • <strong>Thanh nổi đáy màn hình (nền đen than/trắng sang trọng, cao tối đa 56px, có khoảng đệm đáy <code>padding-bottom</code> để không che chữ):</strong> Chỉ giữ đúng 3 nút đắt giá nhất: <code>Chat Zalo</code> · <code>Gọi 0776.367.777</code> · <code>Báo giá lăn bánh</code> (bỏ hẳn nút SMS).
+            </div>
+            <div class="copy-box">
+              <div class="copy-title">2. Chuẩn hóa Chân trang minh bạch &amp; chuẩn Chính sách Google Ads:</div>
+              • Ghi nổi bật ngay cột 1: <strong>Showroom Lexus Thăng Long — Ngã tư Phạm Hùng &amp; Dương Đình Nghệ, Mỹ Đình 1, Nam Từ Liêm, Hà Nội</strong> (kèm mốc: <em>Đối diện Keangnam Landmark 72, bãi đỗ ô tô rộng miễn phí</em>).<br/>
+              • Xóa khung Facebook bị lỗi đen, thay bằng <strong>Bản đồ Google Maps nhúng nhỏ + Lịch mở cửa</strong>.<br/>
+              • Tạo đủ 2 trang thật và gắn link vào chân trang: <code>/chinh-sach-bao-mat</code> và <code>/dieu-khoan-su-dung</code>; ghi rõ <em>Kênh thông tin &amp; Tư vấn bán hàng chính hãng — Đại lý Lexus Thăng Long</em>.
+            </div>
+          </div>
+        </div>
+        <div class="evidence-strip">
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/04_trang_chu_mobile_chan_trang.png', 'Chân trang Mobile: Thiếu địa chỉ showroom, mục Facebook trống đen, thanh 5 nút nổi che mất dòng Chính sách bảo mật')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/04_trang_chu_mobile_chan_trang.png" alt="Chân trang Mobile" />
+            <div class="shot-cap"><span>Chân trang Mobile bị che chữ</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('Bang_Chung_Hinh_Anh/08_trang_chu_desktop_chan_trang.png', 'Chân trang Desktop: Không có địa chỉ Showroom, cột Facebook trống rỗng, 3 chữ Chính sách không có đường dẫn thật')">
+            <img class="shot-thumb" src="Bang_Chung_Hinh_Anh/08_trang_chu_desktop_chan_trang.png" alt="Chân trang Desktop" />
+            <div class="shot-cap"><span>Chân trang Desktop thiếu địa chỉ</span><span class="shot-zoom-btn">Phóng to</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 4 -->
+      <article class="case-block">
+        <div class="case-header">
+          <h3>Điểm nghẽn 4: Tốc độ mở trang từ quảng cáo (?gclid) quá chậm (6,0s–7,4s) &amp; 3 bộ GTM chạy chồng</h3>
+          <span class="tag tag-red">Ưu tiên #1 · Xử lý ngay để giảm tỷ lệ thoát trang</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col before">
+            <span class="col-label before">Số liệu thực đo trên điện thoại</span>
+            <ul class="clean-list">
+              <li><strong>Trang chủ sạch (lần tải đầu):</strong> Nặng <strong>6,87 MB</strong>, 155 tệp tải, màn hình chính xuất hiện (LCP) mất <strong>12,32 giây</strong>, tải xong toàn trang mất <strong>13,28 giây</strong>.</li>
+              <li><strong>Trang chủ có <code>?gclid</code>:</strong> Phản hồi máy chủ 1,36s, tổng tải <strong>6,00 giây</strong> (7,19 MB / 160 yêu cầu).</li>
+              <li><strong>Trang <code>/lexus-rx?gclid</code>:</strong> Phản hồi máy chủ <strong>2,11 giây</strong>, tổng tải <strong>7,44 giây</strong>.</li>
+              <li><strong>Đo lường chạy chồng 3 lớp:</strong> Cùng lúc tải 3 bộ <code>GTM-MS6F65QT</code>, <code>GTM-MKCT9RJJ</code>, <code>GTM-W9CXJKPC</code>, phát sinh <strong>3 tín hiệu GA4 trùng nhau</strong> và <strong>22–32 yêu cầu quảng cáo</strong> mỗi lượt xem trang. Chưa có Microsoft Clarity.</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <span class="col-label after">Hành động kỹ thuật tinh gọn (Giảm xuống dưới 2,5 giây)</span>
+            <ul class="clean-list">
+              <li><strong>Bật Bộ nhớ đệm trang (Page Cache) bỏ qua tham số quảng cáo:</strong> Cấu hình plugin cache (WP Rocket / LiteSpeed Cache) không bị vô hiệu hóa khi URL có đuôi <code>?gclid</code>, <code>?utm_*</code> — mục tiêu đưa phản hồi máy chủ từ 2.110ms xuống <strong>dưới 250ms</strong>.</li>
+              <li><strong>Nén ảnh WebP &amp; tải lười (Lazy Load):</strong> Chuyển toàn bộ ảnh xe PNG/JPG nặng (hiện 6,8–8,4 MB/trang) sang WebP dưới 150 KB/ảnh; ưu tiên tải trước duy nhất ảnh đầu trang.</li>
+              <li><strong>Chỉ giữ 1 mã theo dõi duy nhất &amp; thêm Clarity:</strong> Gỡ bỏ 2 bộ GTM thừa, gộp toàn bộ thẻ chuyển đổi Google Ads (Gọi điện, Bấm Zalo, Gửi Form) và GA4 về 1 luồng sạch có chống đếm trùng. Cài thêm <strong>Microsoft Clarity</strong> miễn phí để xem chính xác khách hay dừng và bấm ở đâu trên điện thoại.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PHẦN 5: ĐỊNH HƯỚNG KIẾN TRÚC TRANG ĐÍCH -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">4</span>Định Hướng Kiến Trúc Trang Đích: Gộp Hay Tách Riêng?</h2>
+        <span class="section-note">Bảo toàn tài sản SEO hiện có nhưng tối đa hóa chuyển đổi cho tiền Google Ads</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-card" style="border-left: 4px solid var(--amber);">
+          <h3>1. Với Website hiện tại — Chuẩn hóa mô hình "Trên Chốt Ads · Dưới Nuôi SEO"</h3>
+          <p style="font-size:14px; color:var(--text-secondary); margin:0 0 10px;">Không cần xóa bỏ bài viết chuyên sâu hay đập đi làm lại toàn bộ web. Giữ nguyên đường dẫn các dòng xe (<code>/lexus-rx</code>, <code>/lexus-es</code>, <code>/lx-600</code>...) để duy trì điểm SEO tự nhiên, nhưng sắp xếp lại bố cục:</p>
+          <ul class="clean-list">
+            <li><strong>3 màn hình đầu (60% trên):</strong> Phục vụ 100% khách quảng cáo cần chốt nhanh — Tiêu đề khớp dòng xe + Bảng giá niêm yết &amp; lăn bánh Hà Nội/Tỉnh + So sánh nhanh phiên bản + Form 4 ô nhận báo giá qua Zalo. Không chèn link đẩy sang bài tin tức ở vùng này.</li>
+            <li><strong>Nửa dưới trang (40% dưới):</strong> Toàn bộ bài viết phân tích ngoại thất, nội thất, thông số kỹ thuật dài 15.000px được gom gọn vào <strong>khung Tab hoặc hộp đóng/mở (Accordion)</strong> để điện thoại cuộn mượt mà, không bị mỏi tay.</li>
+          </ul>
+        </div>
+
+        <div class="sub-card" style="border-left: 4px solid var(--emerald); background: var(--emerald-soft);">
+          <h3>2. Chiến lược Tách Landing Page Chuyên Biệt Cho 2 Dòng Xe Mũi Nhọn</h3>
+          <p style="font-size:14px; color:var(--text-secondary); margin:0 0 10px;">Vì trang cũ đang có nền tảng tải chậm (6–7,4 giây) và điểm chuyển đổi mới đạt <strong>38/100</strong>, phương án tối ưu nhất về hiệu quả đầu tư là:</p>
+          <ul class="clean-list">
+            <li><strong>Tách riêng 1–2 Landing Page tốc độ dưới 1,5 giây</strong> cho 2 dòng xe có lượng tìm kiếm và doanh số cao nhất (thường là <strong>Lexus RX350h / RX500h</strong> và <strong>Lexus ES350h</strong> hoặc <strong>Bảng giá tổng hợp Lexus 2026</strong>).</li>
+            <li>Tích hợp sẵn <strong>Công cụ tính giá lăn bánh 1 chạm (Hà Nội / Tỉnh)</strong>, lịch xe giao ngay, ảnh bàn giao xe thật và bộ câu hỏi FAQ chặn nỗi sợ.</li>
+            <li>Trang đích tách riêng không làm ảnh hưởng SEO web chính (gắn thẻ chặn trùng lặp nội dung nếu cần), giúp Điểm chất lượng Google Ads tăng mạnh và giảm trực tiếp chi phí trên mỗi khách liên hệ (CPA).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 6: SƠ ĐỒ BỐ CỤC TRANG ĐÍCH ĐỀ XUẤT -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">5</span>Sơ Đồ Bố Cục Trang Đích Chuẩn Xe Sang (Section-by-Section Blueprint)</h2>
+        <span class="section-note">Áp dụng mẫu chuẩn cho trang dòng xe mũi nhọn (ví dụ: Lexus RX350h / ES350h)</span>
+      </div>
+
+      <div class="blueprint-grid">
+        <div class="bp-step">
+          <div class="bp-badge ads">1</div>
+          <div class="bp-content">
+            <h4>Màn hình đầu (Hero chốt trong 5 giây)</h4>
+            <p>Ảnh xe thật sắc nét có lớp phủ tối dễ đọc + <strong>H1 chứa đúng tên dòng xe &amp; năm 2026</strong> + Giá từ X tỷ + 3 quyền lợi cốt lõi (Nhập Nhật, BH 5 năm, Lái thử tận nhà) + 2 nút: <em>Tính lăn bánh</em> &amp; <em>Hỏi xe sẵn</em>.</p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge ads">2</div>
+          <div class="bp-content">
+            <h4>Bảng giá &amp; Tự chọn phiên bản (Self-Selection)</h4>
+            <p>Thẻ từng phiên bản kèm <strong>nhãn gợi ý</strong> (<em>Bán chạy nhất / Bản cao cấp nhất</em>), chỉ rõ 3 điểm khác biệt đáng tiền giữa các phiên bản và dự tính nhanh <strong>Giá lăn bánh Hà Nội (12%) vs Tỉnh (10%)</strong>.</p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge ads">3</div>
+          <div class="bp-content">
+            <h4>Khối Form Báo giá lăn bánh &amp; Xe giao ngay</h4>
+            <p>Form 4 bước gọn nhẹ (Dòng xe, Biển Hà Nội/Tỉnh, SĐT, Chọn nhận qua Zalo hay Gọi điện) đặt kèm dòng cam kết: <em>Đúng 100% giá niêm yết – Không ép phụ kiện – Bảo mật tuyệt đối SĐT</em>.</p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge ads">4</div>
+          <div class="bp-content">
+            <h4>Bảng dự toán trả góp &amp; Hỗ trợ Doanh nghiệp</h4>
+            <p>Minh bạch mức trả trước (từ 20%), thời gian vay 7–8 năm, thời gian duyệt hồ sơ 24h và hỗ trợ xuất hóa đơn VAT / thủ tục mua xe đứng tên công ty, đổi xe cũ lấy xe mới (Trade-in).</p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge ads">5</div>
+          <div class="bp-content">
+            <h4>Bằng chứng thật &amp; Hồ sơ Chuyên viên tư vấn</h4>
+            <p>Bộ ảnh bàn giao xe thực tế tại Showroom Lexus Thăng Long (có chú thích ngắn dưới từng ảnh) + Video ngắn 10–15 giây giới thiệu thực tế + Chân dung &amp; thông tin liên hệ trực tiếp của chuyên viên tư vấn.</p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge ads">6</div>
+          <div class="bp-content">
+            <h4>Khối Hỏi đáp chặn nỗi sợ phút chót (5–6 câu FAQ)</h4>
+            <p>Trả lời thẳng 5 câu khách hay băn khoăn nhất: <em>Màu nào đang có sẵn giao ngay? Có lái thử tận nhà không? Mua trả góp cần giấy tờ gì? Bảo dưỡng sau 3 năm tốn bao nhiêu? Có thu xe cũ đổi xe mới không?</em></p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge seo">7</div>
+          <div class="bp-content">
+            <h4>Nội dung chuyên sâu &amp; Thông số (Thu gọn Tab/Accordion)</h4>
+            <p>Gom toàn bộ chi tiết Ngoại thất, Nội thất, Động cơ Hybrid, An toàn LSS+3 và Bảng thông số kỹ thuật vào khung Tab/Accordion để giữ trọn sức mạnh SEO mà điện thoại không bị kéo dài lê thê.</p>
+          </div>
+        </div>
+
+        <div class="bp-step">
+          <div class="bp-badge seo">8</div>
+          <div class="bp-content">
+            <h4>Bản đồ Showroom, Chân trang chuẩn &amp; Thanh nổi 3 nút</h4>
+            <p>Địa chỉ Ngã tư Phạm Hùng &amp; Dương Đình Nghệ (đối diện Keangnam) + Giờ mở cửa + Link thật Chính sách bảo mật &amp; Điều khoản + Thanh nổi đáy Mobile chỉ 3 nút: <em>Zalo · Gọi ngay · Báo giá</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 7: LỘ TRÌNH TRIỂN KHAI 2 PHƯƠNG ÁN LINH HOẠT -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-num">6</span>Lộ Trình Triển Khai 2 Phương Án Linh Hoạt</h2>
+        <span class="section-note">Chủ động chọn theo tiến độ chạy quảng cáo và ngân sách mong muốn</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="option-card">
+          <div class="option-head">
+            <h3>Phương án 1: Tối Ưu Nhanh Trong 48 Giờ</h3>
+            <span class="tag tag-amber">Chi phí thấp · Kịp bật Ads an toàn</span>
+          </div>
+          <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">Thực hiện ngay 5 hạng mục cốt lõi trên website hiện tại để gỡ toàn bộ 3 Điểm liệt và chặn rớt đơn trước khi nạp ngân sách:</p>
+          <ul class="checklist">
+            <li><strong>Gỡ 2 bộ GTM thừa &amp; bật Page Cache (bỏ qua <code>?gclid</code>):</strong> Chuẩn hóa 1 luồng đo lường chuyển đổi sạch, nén ảnh WebP để giảm thời gian tải Mobile từ 6–7,4 giây xuống dưới 2,5 giây; gắn thêm Microsoft Clarity.</li>
+            <li><strong>Nhúng ngay Form Báo giá 4 ô lên Trang chủ &amp; các trang dòng xe:</strong> Sửa form <code>/lai-thu</code> (bỏ Email bắt buộc/Tên công ty/Tiêu đề, sửa lỗi trùng trường <code>text-830</code>, thêm ô Chọn dòng xe &amp; Chọn nhận qua Zalo/Gọi).</li>
+            <li><strong>Khôi phục nút Menu Mobile &amp; sửa Menu Desktop lặp <code>MPV</code>:</strong> Tinh gọn thanh nổi đáy Mobile còn 3 nút sang trọng (Zalo, Gọi điện, Báo giá), thêm khoảng đệm tránh che chữ.</li>
+            <li><strong>Bổ sung Địa chỉ Showroom &amp; 2 trang Chính sách thật ở chân trang:</strong> Xóa khung Facebook bị lỗi đen, gắn link thật cho Chính sách bảo mật &amp; Điều khoản sử dụng.</li>
+            <li><strong>Sửa sạch các lỗi làm mất niềm tin:</strong> Đồng bộ lại giá NX350 F-Sport (xóa lệch 90 triệu), cập nhật tiêu đề H1 trang RX sang tháng hiện tại và sửa các lỗi chính tả.</li>
+          </ul>
+        </div>
+
+        <div class="option-card recommended">
+          <div class="option-head">
+            <h3>Phương án 2: Tách Landing Page Chuyên Biệt</h3>
+            <span class="tag tag-green">Khuyên dùng · Chuyển đổi cao nhất</span>
+          </div>
+          <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">Dành cho giai đoạn muốn tối ưu tối đa số lượng khách gọi/Zalo chất lượng trên cùng ngân sách Google Ads, vượt lên rõ rệt so với 3 trang đối thủ cùng khu vực:</p>
+          <ul class="checklist">
+            <li><strong>Dựng riêng 1–2 Landing Page siêu tốc (&lt;1,5 giây) cho dòng xe mũi nhọn:</strong> Tập trung trước vào <strong>Lexus RX350h/RX500h</strong> và <strong>Bảng giá Lexus 2026 / ES350h</strong> theo đúng thiết kế thẩm mỹ xe sang.</li>
+            <li><strong>Tích hợp Công cụ tự tính Giá lăn bánh (Hà Nội / Tỉnh) &amp; Trả góp 1 chạm:</strong> Giúp khách tự ướm thử tổng chi phí ngay trong 10 giây — lợi thế vượt trội mà đa số trang đối thủ hiện chưa làm mượt.</li>
+            <li><strong>Tối ưu hóa toàn bộ nội dung chốt niềm tin:</strong> Bảng so sánh khác biệt các phiên bản, danh sách màu xe giao ngay cập nhật theo tuần, bộ ảnh bàn giao xe thật và 6 câu hỏi FAQ tháo gỡ rào cản.</li>
+            <li><strong>Hoàn thiện hệ thống đo lường chuyển đổi chuẩn sâu:</strong> Tách bạch rõ chuyển đổi chính (Gửi Form báo giá, Bấm Zalo, Gọi điện) có chống đếm trùng để máy học Google Ads tự tìm đúng tệp khách doanh nhân có nhu cầu thật.</li>
+            <li><strong>Song song giữ nguyên web cũ làm tài sản SEO:</strong> Áp dụng gom Accordion cho bài viết dài trên web chính để đón miễn phí lưu lượng tìm kiếm tự nhiên.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      Báo cáo Thẩm định Hiệu suất Chuyển đổi (CRO) độc lập cho <strong>lexusmienbac.vn</strong> · Thực đo trên môi trường Mobile (390×844) &amp; Desktop (1440×900) ngày 05/12/2026.
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <img id="lb-img" src="" alt="Ảnh bằng chứng thực tế" />
+    <div class="lightbox-bar">
+      <span id="lb-cap"></span>
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">Đóng ảnh</button>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
