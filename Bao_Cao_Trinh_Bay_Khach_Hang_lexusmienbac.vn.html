@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Phương Án Tối Ưu Giao Diện & Trải Nghiệm Khách Hàng Website — lexusmienbac.vn</title>
+
+  <!-- 100% Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#01a915',
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { font-family: 'Inter', sans-serif !important; }
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw;
+      width: 100%;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .sidebar-nav-item.active {
+      background-color: #ffffff;
+      color: #01a915;
+      font-weight: 700;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+      border-left: 3px solid #01a915;
+    }
+    .sidebar-nav-item.active i,
+    .sidebar-nav-item.active svg {
+      color: #01a915 !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased relative pb-24 md:pb-10">
+
+  <!-- TOPBAR SẠCH (56px, ZERO CTA, ZERO STATUS PILL) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 h-14 flex items-center justify-between px-3 sm:px-6">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
+        LT
+      </div>
+      <div class="min-w-0">
+        <span class="font-extrabold text-slate-900 text-xs sm:text-sm tracking-tight block truncate">Lexus Thăng Long — Phương Án Tối Ưu Website</span>
+        <span class="text-[11px] text-slate-500 hidden sm:inline">Website kiểm tra: <a href="https://lexusmienbac.vn/" target="_blank" class="text-emerald-700 hover:underline font-medium">lexusmienbac.vn ↗</a></span>
+      </div>
+    </div>
+    <div class="flex items-center text-xs font-semibold text-emerald-700 shrink-0">
+      <a href="https://lexusmienbac.vn/" target="_blank" class="hover:underline whitespace-nowrap shrink-0">lexusmienbac.vn ↗</a>
+    </div>
+  </header>
+
+  <div class="flex min-h-screen pt-14">
+
+    <!-- SINGLE UNIFIED SIDEBAR (270px) -->
+    <aside class="fixed top-14 left-0 bottom-0 w-[270px] bg-slate-50/95 backdrop-blur-md border-r border-slate-200 hidden md:flex flex-col py-6 px-3.5 z-30 overflow-y-auto no-scrollbar">
+      <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 mb-3">
+        Nội Dung Đề Xuất (4 Phần)
+      </div>
+      <nav class="space-y-1.5">
+        <a href="#van-de-hien-tai" class="sidebar-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white transition-all active">
+          <span class="flex items-center gap-2.5 truncate">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-red-500 shrink-0"></i>
+            <span class="truncate">1. Vấn Đề Hiện Tại</span>
+          </span>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-red-50 text-red-700 whitespace-nowrap shrink-0">4 Điểm</span>
+        </a>
+        <a href="#phuong-an-trang" class="sidebar-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+          <span class="flex items-center gap-2.5 truncate">
+            <i data-lucide="layout-list" class="w-4 h-4 text-amber-500 shrink-0"></i>
+            <span class="truncate">2. Sửa • Thêm • Bớt Trang</span>
+          </span>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-amber-50 text-amber-800 whitespace-nowrap shrink-0">3 Nhóm</span>
+        </a>
+        <a href="#giao-dien-moi" class="sidebar-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+          <span class="flex items-center gap-2.5 truncate">
+            <i data-lucide="split" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            <span class="truncate">3. Hình Dung Giao Diện Mới</span>
+          </span>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-emerald-50 text-emerald-800 whitespace-nowrap shrink-0">Trước / Sau</span>
+        </a>
+        <a href="#trien-khai" class="sidebar-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-white transition-all">
+          <span class="flex items-center gap-2.5 truncate">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0"></i>
+            <span class="truncate">4. Phối Hợp Triển Khai</span>
+          </span>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-blue-50 text-blue-800 whitespace-nowrap shrink-0">3–5 Ngày</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-12 max-w-[1160px] w-full min-w-0 md:ml-[270px]">
+
+      <!-- PHẦN 1: VẤN ĐỀ HIỆN TẠI -->
+      <section id="van-de-hien-tai" class="space-y-6">
+        <div class="border-b border-slate-200 pb-4 space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Phương Án Tối Ưu Website Lexus Thăng Long Trước Khi Chạy Quảng Cáo
+          </h1>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed max-w-3xl">
+            Website <strong>lexusmienbac.vn</strong> đã có đầy đủ các dòng xe chính hãng, nhưng đang tồn tại 4 điểm nghẽn trực tiếp làm rớt khách hàng tìm hiểu giá lăn bánh và đăng ký lái thử trên cả máy tính lẫn điện thoại. Phương án dưới đây tập trung xử lý gọn trên nền web sẵn có để đón khách quảng cáo hiệu quả và xứng tầm thương hiệu Lexus.
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            1. 4 Vấn Đề Hiện Tại Đang Làm Rớt Khách Hàng
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm">Nhấp vào từng ảnh chụp thực tế để phóng to sắc nét hoặc bấm đường link kiểm chứng để tự xem trực tiếp trên website.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+
+          <!-- Vấn đề 1: Nút nổi đè chữ + mất menu mobile -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between">
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Nút liên hệ nổi đè chữ &amp; mất nút Menu trên điện thoại</h3>
+                <a href="https://lexusmienbac.vn/hang_xe/hybrid" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Kiểm chứng ↗</a>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Trên máy tính, cụm 3 nút xanh dương góc trái đè thẳng lên chữ giới thiệu chân trang. Trên điện thoại, nút mở danh mục xe hoàn toàn biến mất, còn thanh 5 nút màu sặc sỡ cắt ngang nội dung đang đọc.
+              </p>
+              <p class="text-[11px] text-slate-500">Thao tác kiểm tra: Mở link trên máy tính nhìn góc dưới trái, hoặc mở bằng điện thoại tìm nút menu.</p>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/hien_trang_hybrid_desktop.png', 'Hiện trạng máy tính: Cụm nút 0776367777 góc dưới trái đè trực tiếp lên chữ giới thiệu ở chân trang, đồng thời thanh menu bị trùng 2 mục MPV.')">
+                <img src="Bang_Chung_Hinh_Anh/hien_trang_hybrid_desktop.png" alt="Cụm nút liên hệ nổi đè lên chữ trên máy tính" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[240px] group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vấn đề 2: 0 form tại trang xe + lỗi form trang lái thử -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between">
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Các trang xe thiếu nút báo giá; form lái thử bị lỗi mất dữ liệu</h3>
+                <a href="https://lexusmienbac.vn/lai-thu" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Kiểm chứng ↗</a>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Toàn bộ 8 trang dòng xe chủ lực (RX, ES, LX600, GX550, LM...) không có form đăng ký hay nút tính giá lăn bánh. Biểu mẫu duy nhất ở trang Lái thử lại thiếu ô chọn xe và bị lỗi trùng mã trường làm mất dữ liệu khi khách gửi.
+              </p>
+              <p class="text-[11px] text-slate-500">Thao tác kiểm tra: Bấm vào trang Lái thử hoặc trang Lexus RX để kiểm tra nút đăng ký.</p>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/hien_trang_lai-thu_desktop.png', 'Hiện trạng trang Lái thử: Form 6 ô sơ sài thiếu chọn dòng xe, nút GỬI ĐI đỏ lệch tông xe sang và 2 ô Tên công ty / Tiêu đề trùng tên trường gây ghi đè dữ liệu.')">
+                <img src="Bang_Chung_Hinh_Anh/hien_trang_lai-thu_desktop.png" alt="Trang đăng ký lái thử sơ sài và thiếu ô chọn dòng xe" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[240px] group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vấn đề 3: Menu trùng MPV + Bảng giá cũ 2025 + Lệch giá giữa các trang -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between">
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Menu trùng hai mục MPV, bảng giá từ 1/2025 &amp; giá lệch giữa các trang</h3>
+                <a href="https://lexusmienbac.vn/bang-gia-xe-lexus-thang-1-2025.html" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Kiểm chứng ↗</a>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Thanh menu hiện hai mục "MPV" cạnh nhau (gõ nhầm mục Hybrid) và thiếu mục Bảng giá. Bài bảng giá vẫn ghi tháng 1/2025, số hotline không bấm gọi được; giá LM500h và NX giữa Trang chủ và trang chi tiết đang lệch nhau hàng trăm triệu đồng.
+              </p>
+              <p class="text-[11px] text-slate-500">Thao tác kiểm tra: Xem tiêu đề tháng 1/2025 trên bài bảng giá và đối chiếu giá LM500h ở Trang chủ.</p>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/hien_trang_bang-gia-xe-lexus-thang-1-2025_desktop.png', 'Hiện trạng bài Bảng giá: Tiêu đề vẫn hiển thị Tháng 1/2025, sai chính tả Cập nhập, số hotline viết dạng chữ tĩnh không bấm gọi được.')">
+                <img src="Bang_Chung_Hinh_Anh/hien_trang_bang-gia-xe-lexus-thang-1-2025_desktop.png" alt="Trang bảng giá cũ từ tháng 1/2025" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[240px] group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vấn đề 4: Chữ Hero khó đọc + Trang chủ nặng 20MB + Footer thiếu địa chỉ showroom -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between">
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Màn hình đầu chữ mờ trên nền sáng, trang tải nặng &amp; thiếu địa chỉ showroom</h3>
+                <a href="https://lexusmienbac.vn/" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Kiểm chứng ↗</a>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Chữ trắng đặt trực tiếp lên đầu xe LX600 màu sáng khiến khách khó đọc và thiếu nút nhận báo giá. Trang chủ tải tới gần 20 MB gây chậm trên 4G; chân trang không ghi địa chỉ showroom, khung Facebook trống trơn và các đường dẫn chính sách bấm không hoạt động.
+              </p>
+              <p class="text-[11px] text-slate-500">Thao tác kiểm tra: Mở Trang chủ xem màn hình đầu và kéo xuống chân trang đối chiếu địa chỉ showroom.</p>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/02_trang_chu_desktop_man_hinh_dau.png', 'Hiện trạng Trang chủ máy tính: Menu trùng 2 mục MPV, chữ trắng đè trực tiếp lên nền xe sáng rất khó đọc, thiếu nút Nhận báo giá lăn bánh.')">
+                <img src="Bang_Chung_Hinh_Anh/02_trang_chu_desktop_man_hinh_dau.png" alt="Màn hình đầu trang chủ chữ trắng đè lên đầu xe sáng" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[240px] group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PHẦN 2: PHƯƠNG ÁN ĐIỀU CHỈNH CẤU TRÚC TRANG (SỬA - THÊM - BỚT) -->
+      <section id="phuong-an-trang" class="space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            2. Phương Án Điều Chỉnh Trang: Sửa • Thêm Mới • Lược Bỏ Gì?
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Toàn bộ hạng mục được nâng cấp trực tiếp trên nền website hiện có, giữ nguyên nhận diện Lexus, không cần đập bỏ làm mới từ đầu.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-emerald-200 p-5 space-y-3 shadow-xs">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold whitespace-nowrap shrink-0">
+              <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+              <span>Sửa &amp; Nâng Cấp Trang Có Sẵn</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li><strong>Trang Chủ:</strong> Thêm lớp phủ tối cho ảnh đầu trang, đặt cặp nút <em>Nhận Báo Giá Lăn Bánh</em> và <em>Đăng Ký Lái Thử</em>, đồng bộ đúng 1 mức giá chuẩn và nén nhẹ ảnh dưới 3 MB.</li>
+              <li><strong>8 Trang Dòng Xe (RX, ES, LX600, GX550, LM, NX, LS):</strong> Gắn nút hành động dưới từng phiên bản giá xe và bổ sung khối <em>Dự toán lăn bánh + Form 3 trường</em> ngay trong trang.</li>
+              <li><strong>Trang Đăng Ký Lái Thử:</strong> Sửa lỗi trùng trường mất dữ liệu, rút gọn còn 4 thông tin cốt lõi (có ô chọn dòng xe &amp; khung giờ) theo tông màu xe sang.</li>
+              <li><strong>Thanh Menu &amp; Chân Trang:</strong> Sửa mục MPV thứ 2 thành <em>Hybrid</em> (hiển thị đủ các xe Hybrid), khôi phục nút Menu trên điện thoại và điền đủ địa chỉ Showroom Lexus Thăng Long.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-blue-200 p-5 space-y-3 shadow-xs">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 text-xs font-bold whitespace-nowrap shrink-0">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+              <span>Đề Xuất Thêm Trang Mới</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li><strong>Trang Bảng Giá &amp; Dự Toán Lăn Bánh 2026:</strong> Gắn thẳng lên thanh Menu chính, tích hợp bộ lọc dòng xe (SUV, Sedan, MPV, Hybrid) và bảng tính lăn bánh Hà Nội / Tỉnh giúp chốt khách tìm giá nhanh nhất.</li>
+              <li><strong>Trang Chính Sách Bảo Mật &amp; Điều Khoản Thật:</strong> Thay thế 3 đường dẫn rỗng ở chân trang để khách yên tâm để lại số điện thoại và đáp ứng đầy đủ tiêu chuẩn duyệt quảng cáo.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold whitespace-nowrap shrink-0">
+              <i data-lucide="minus-circle" class="w-3.5 h-3.5"></i>
+              <span>Lược Bỏ Yếu Tố Gây Vướng</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li><strong>Gỡ thanh 5 nút màu sặc sỡ trên điện thoại</strong> và cụm 3 nút xanh đè chữ bên trái máy tính; thay bằng thanh 2 nút tinh gọn (<em>Gọi Hotline</em> &amp; <em>Nhận Giá Zalo</em>) không che nội dung.</li>
+              <li><strong>Xóa khung Facebook bị trống trơn</strong> ở chân trang và gỡ dòng chữ quản trị tiếng Anh bị lộ trên hệ thống.</li>
+              <li><strong>Dọn các đoạn mã đo lường chạy chồng nhau</strong> (đang chạy trùng 3 bộ mã cùng lúc gây chậm trang) để website phản hồi nhanh trên mạng di động.</li>
+              <li><strong>Ẩn bài bảng giá cũ tháng 1/2025</strong> và chuyển người xem về Trang Bảng Giá 2026 chính thức.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN 3: HÌNH DUNG GIAO DIỆN MỚI (TRƯỚC -> SAU & PHÁC THẢO TRỰC QUAN) -->
+      <section id="giao-dien-moi" class="space-y-6">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            3. Hình Dung Giao Diện Mới Sau Khi Tối Ưu
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Bản thiết kế cột bên phải là ảnh bản vẽ mô phỏng phương án đề xuất nhằm minh họa rõ nét sự khác biệt về trải nghiệm người dùng và tỷ lệ chuyển đổi.</p>
+        </div>
+
+        <div class="space-y-6">
+
+          <!-- Cặp 1: Trang chủ Desktop -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">So sánh 1: Trang Chủ Máy Tính — Sang trọng, rõ chữ và có nút chốt khách ngay màn hình đầu</h3>
+                <p class="text-xs text-slate-500">Sửa lỗi trùng menu MPV, tăng độ tương phản chữ trên ảnh xe và đưa 2 nút hành động chính lên ngay tầm mắt.</p>
+              </div>
+              <a href="https://lexusmienbac.vn/" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Xem trang hiện tại ↗</a>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold whitespace-nowrap">❌ Hiện trạng thực tế</div>
+                <div class="border border-red-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/02_trang_chu_desktop_man_hinh_dau.png', 'Hiện trạng Trang chủ máy tính: Menu trùng 2 chữ MPV, chữ trắng chìm trên nền xe sáng, thiếu nút nhận báo giá lăn bánh.')">
+                  <img src="Bang_Chung_Hinh_Anh/02_trang_chu_desktop_man_hinh_dau.png" alt="Hiện trạng trang chủ máy tính" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[260px] sm:min-h-[300px]">
+                  <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold whitespace-nowrap">✨ Phương án mẫu đề xuất</div>
+                <div class="border border-emerald-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/phuong_an_mau_trang_chu_desktop.jpg', 'Bản vẽ mô phỏng phương án đề xuất Trang chủ máy tính: Menu chuẩn 6 mục rõ ràng, nền tối tương phản sắc nét, 2 nút Nhận Báo Giá Lăn Bánh và Đăng Ký Lái Thử nổi bật.')">
+                  <img src="Bang_Chung_Hinh_Anh/phuong_an_mau_trang_chu_desktop.jpg" alt="Phương án mẫu trang chủ máy tính Lexus Thăng Long" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[260px] sm:min-h-[300px]">
+                  <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cặp 2: Trang Dòng Xe trên Điện Thoại (Vertical 9:16 object-contain) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">So sánh 2: Giao Diện Điện Thoại Trang Lexus RX — Có nút Menu, Form 3 trường &amp; Thanh 2 nút gọn sang</h3>
+                <p class="text-xs text-slate-500">Khôi phục nút Menu trên điện thoại, đưa Form nhận bảng tính 5 phút lên ngay màn hình đầu và rút gọn 5 nút màu thành 2 nút chuẩn xe sang.</p>
+              </div>
+              <a href="https://lexusmienbac.vn/lexus-rx" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Xem trang hiện tại ↗</a>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold whitespace-nowrap">❌ Hiện trạng điện thoại thực tế</div>
+                <div class="border border-red-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer min-h-[480px] flex items-center justify-center p-3" onclick="openLightbox('Bang_Chung_Hinh_Anh/05_trang_lexus_rx_mobile_man_hinh_dau.png', 'Hiện trạng điện thoại trang Lexus RX: Mất nút Menu đầu trang, không có nút báo giá hay form đăng ký, thanh 5 nút màu sặc sỡ đè nội dung dưới đáy.')">
+                  <img src="Bang_Chung_Hinh_Anh/05_trang_lexus_rx_mobile_man_hinh_dau.png" alt="Hiện trạng điện thoại trang Lexus RX" class="object-contain max-h-[540px] w-auto mx-auto rounded-lg shadow-sm">
+                  <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold whitespace-nowrap">✨ Phương án mẫu điện thoại đề xuất</div>
+                <div class="border border-emerald-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer min-h-[480px] flex items-center justify-center p-3" onclick="openLightbox('Bang_Chung_Hinh_Anh/phuong_an_mau_mobile_dich_vu.jpg', 'Bản vẽ mô phỏng phương án đề xuất điện thoại trang Lexus RX350h: Có nút Menu & Hotline rõ ràng, 2 nút Dự Toán Lăn Bánh & Đặt Lịch Lái Thử, Form 3 trường gọn gàng và thanh đáy 2 nút sang trọng không che chữ.')">
+                  <img src="Bang_Chung_Hinh_Anh/phuong_an_mau_mobile_dich_vu.jpg" alt="Phương án mẫu điện thoại trang Lexus RX350h" class="object-contain max-h-[540px] w-auto mx-auto rounded-lg shadow-sm">
+                  <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cặp 3: Trang Bảng Giá & Dự Toán Lăn Bánh Desktop -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">So sánh 3: Trang Bảng Giá &amp; Dự Toán Lăn Bánh 2026 — Minh bạch chi phí và chốt khách qua Zalo</h3>
+                <p class="text-xs text-slate-500">Thay bài bảng giá cũ tháng 1/2025 bằng trang tra cứu giá chuẩn hóa có bộ lọc dòng xe và công cụ tính lăn bánh Hà Nội / Tỉnh ngay bên cạnh.</p>
+              </div>
+              <a href="https://lexusmienbac.vn/bang-gia-xe-lexus-thang-1-2025.html" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 whitespace-nowrap shrink-0">Xem trang hiện tại ↗</a>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold whitespace-nowrap">❌ Hiện trạng bài bảng giá cũ</div>
+                <div class="border border-red-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/hien_trang_bang-gia-xe-lexus-thang-1-2025_desktop.png', 'Hiện trạng bài Bảng giá: Ghi Tháng 1/2025 đã lỗi thời, trình bày dạng bài viết dài không có bảng so sánh hay nút dự toán lăn bánh.')">
+                  <img src="Bang_Chung_Hinh_Anh/hien_trang_bang-gia-xe-lexus-thang-1-2025_desktop.png" alt="Hiện trạng trang bảng giá xe Lexus cũ" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[260px] sm:min-h-[300px]">
+                  <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold whitespace-nowrap">✨ Phương án mẫu Trang Bảng Giá 2026</div>
+                <div class="border border-emerald-200 rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer" onclick="openLightbox('Bang_Chung_Hinh_Anh/phuong_an_mau_trang_bang_gia_desktop.jpg', 'Bản vẽ mô phỏng phương án đề xuất Trang Bảng Giá & Dự Toán Lăn Bánh 2026: Bộ lọc dòng xe rõ ràng, giá đồng nhất, cột phải tính sẵn chi phí lăn bánh Hà Nội/Tỉnh và gửi bảng tính qua Zalo trong 5 phút.')">
+                  <img src="Bang_Chung_Hinh_Anh/phuong_an_mau_trang_bang_gia_desktop.jpg" alt="Phương án mẫu trang bảng giá và dự toán lăn bánh 2026" class="w-full h-auto object-cover object-top aspect-[16/10] min-h-[260px] sm:min-h-[300px]">
+                  <div class="absolute bottom-2 right-2 px-2.5 py-1 bg-slate-900/80 text-white text-[10px] font-semibold rounded-md">🔍 Nhấp phóng to</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KHUNG PHÁC THẢO LUỒNG TRANG ĐÍCH TRỰC QUAN (VISUAL WIREFRAME) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xs">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Phác Thảo Bố Cục Chuẩn Cho Mỗi Trang Dòng Xe (Ví dụ: Lexus RX, ES, LX600)</h3>
+              <p class="text-xs text-slate-500">Sắp xếp 6 khối mạch lạc giúp khách xem xong là có đủ thông tin quyết định và để lại liên hệ ngay, không phải kéo quá dài.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 space-y-3">
+              <!-- Khối 1 -->
+              <div class="bg-slate-900 text-white rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold">1. Thanh Đầu Trang Cố Định</span>
+                <span class="text-slate-300">Logo Lexus • Menu chuẩn (SUV, Sedan, MPV, Hybrid, Bảng Giá, Lái Thử) • Hotline 0776.367.777 • Nút Menu rõ trên điện thoại</span>
+              </div>
+              <!-- Khối 2 -->
+              <div class="bg-white border border-emerald-200 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+                <div class="md:col-span-2 space-y-1">
+                  <div class="text-xs font-bold text-emerald-800">2. Màn Hình Chào &amp; Giá Niêm Yết Theo Phiên Bản</div>
+                  <p class="text-xs text-slate-600">Ảnh xe sắc nét + Giá niêm yết đồng nhất từng phiên bản (Premium / Luxury / F-SPORT) + 3 quyền lợi chính hãng (Nhập khẩu Nhật Bản • Bảo hành 5 năm • Tài chính Lexus).</p>
+                </div>
+                <div class="flex flex-wrap gap-2 justify-start md:justify-end">
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold whitespace-nowrap">Dự Toán Lăn Bánh</span>
+                  <span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-[11px] font-bold whitespace-nowrap">Đặt Lịch Lái Thử</span>
+                </div>
+              </div>
+              <!-- Khối 3 -->
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <div class="text-xs font-bold text-slate-900">3. Bộ Dự Toán Lăn Bánh Nhanh (Hà Nội / Tỉnh)</div>
+                  <p class="text-xs text-slate-600">Khách chọn phiên bản + khu vực đăng ký + hình thức trả thẳng hoặc trả góp để xem ngay chi phí dự kiến minh bạch.</p>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-xs font-bold text-slate-900">4. Biểu Mẫu 3 Trường Nhận Bảng Tính Qua Zalo</div>
+                  <p class="text-xs text-slate-600">Chỉ nhập: Chọn phiên bản + Số điện thoại + Họ tên. Cam kết chuyên viên Lexus Thăng Long phản hồi trong 5 phút và bảo mật tuyệt đối.</p>
+                </div>
+              </div>
+              <!-- Khối 4 -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <div class="text-xs font-bold text-slate-900">5. So Sánh Nhanh Phiên Bản &amp; Thư Viện Ảnh Gọn</div>
+                  <p class="text-xs text-slate-600">Gom bảng thông số và ảnh ngoại thất / nội thất dạng tab chuyển đổi để rút gọn chiều dài trang, tải mượt trên 4G.</p>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-xs font-bold text-slate-900">6. Chân Trang Đủ Địa Chỉ Showroom &amp; Thanh Đáy 2 Nút Di Động</div>
+                  <p class="text-xs text-slate-600">Hiển thị địa chỉ Showroom Lexus Thăng Long, bản đồ chỉ đường, chính sách bảo mật thật và thanh đáy điện thoại chỉ 2 nút (Gọi Hotline &amp; Nhận Giá Zalo).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PHẦN 4: PHỐI HỢP TRIỂN KHAI NHANH -->
+      <section id="trien-khai" class="space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            4. Phối Hợp Triển Khai Nhanh (Dự Kiến 3–5 Ngày)
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Phân rõ đầu việc giữa hai bên để hoàn thiện website gọn gàng trên nền tảng sẵn có trước ngày bật chiến dịch quảng cáo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-emerald-200 p-5 space-y-3 shadow-xs">
+            <h3 class="text-sm sm:text-base font-bold text-emerald-900">Đội Triển Khai Thực Hiện (Trên Web Sẵn Có)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>✓ Sửa thanh menu (đổi mục MPV thừa thành Hybrid, thêm mục Bảng Giá 2026) và khôi phục nút Menu trên điện thoại.</li>
+              <li>✓ Gỡ thanh 5 nút sặc sỡ đè chữ; thay bằng thanh 2 nút tinh tế (<em>Gọi Hotline</em> &amp; <em>Nhận Giá Zalo</em>) đúng đẳng cấp Lexus.</li>
+              <li>✓ Sửa lỗi trùng trường mất dữ liệu trên form Lái thử; tích hợp khối <em>Dự toán lăn bánh &amp; Form 3 trường</em> vào các trang dòng xe chủ lực và Trang Bảng Giá 2026.</li>
+              <li>✓ Làm rõ độ tương phản chữ màn hình đầu, nén nhẹ toàn bộ hình ảnh để trang chủ tải nhanh, hoàn thiện địa chỉ showroom và trang chính sách ở chân trang.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Lexus Thăng Long Chuẩn Bị Bổ Sung</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>• Xác nhận bảng giá niêm yết 2026 chính thức cho tất cả phiên bản (đặc biệt dòng LM500h, NX350h, RX350h, ES350h, GX550, LX600) để đồng bộ một nguồn duy nhất.</li>
+              <li>• Xác nhận địa chỉ showroom hiển thị chính thức, khung giờ đón khách, đầu số Hotline và tài khoản Zalo nhận khách hàng.</li>
+              <li>• Gửi bổ sung 5–8 ảnh thật độ nét cao tại showroom và xe bàn giao thực tế (nếu muốn tăng độ tin cậy tại trang Lái thử).</li>
+              <li>• Cấp quyền quản trị website tạm thời để đội kỹ thuật cập nhật và kiểm tra hiển thị trực tiếp trước khi bàn giao.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="relative max-w-5xl w-full max-h-[92vh] flex flex-col items-center">
+      <button onclick="closeLightbox()" class="mb-2 self-end text-white hover:text-emerald-400 font-extrabold text-sm px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 cursor-pointer">
+        ✕ Đóng (Esc)
+      </button>
+      <div class="w-full overflow-auto max-h-[78vh] rounded-xl flex items-center justify-center bg-black/40 p-2">
+        <img id="lightbox-img" src="" alt="Chi tiết ảnh" class="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl">
+      </div>
+      <p id="lightbox-caption" class="text-white text-xs sm:text-sm text-center mt-3 font-medium bg-slate-900/90 px-4 py-2 rounded-xl border border-slate-700 max-w-3xl"></p>
+    </div>
+  </div>
+
+  <!-- MOBILE FLOATING QUICK-NAV BAR -->
+  <div class="fixed bottom-3 left-3 right-3 z-40 md:hidden bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl shadow-xl p-1.5 flex items-center justify-between gap-1 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+    <a href="#van-de-hien-tai" class="flex-1 py-1.5 px-1 rounded-xl text-center text-slate-600 hover:text-red-600 flex flex-col items-center justify-center gap-0.5 min-h-[42px]">
+      <i data-lucide="alert-circle" class="w-4 h-4 text-red-500"></i>
+      <span class="text-[10px] font-bold whitespace-nowrap">Vấn Đề</span>
+    </a>
+    <a href="#phuong-an-trang" class="flex-1 py-1.5 px-1 rounded-xl text-center text-slate-600 hover:text-amber-600 flex flex-col items-center justify-center gap-0.5 min-h-[42px]">
+      <i data-lucide="layout-list" class="w-4 h-4 text-amber-500"></i>
+      <span class="text-[10px] font-bold whitespace-nowrap">Trang Web</span>
+    </a>
+    <a href="#giao-dien-moi" class="flex-1 py-1.5 px-1 rounded-xl text-center text-slate-600 hover:text-emerald-600 flex flex-col items-center justify-center gap-0.5 min-h-[42px]">
+      <i data-lucide="split" class="w-4 h-4 text-emerald-600"></i>
+      <span class="text-[10px] font-bold whitespace-nowrap">Giao Diện</span>
+    </a>
+    <a href="#trien-khai" class="flex-1 py-1.5 px-1 rounded-xl text-center text-slate-600 hover:text-blue-600 flex flex-col items-center justify-center gap-0.5 min-h-[42px]">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600"></i>
+      <span class="text-[10px] font-bold whitespace-nowrap">Triển Khai</span>
+    </a>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').innerText = caption || '';
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.sidebar-nav-item');
+    function updateActiveNav() {
+      const scrollY = window.pageYOffset + 150;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
+          const id = sec.getAttribute('id');
+          navItems.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('load', updateActiveNav);
+  </script>
+</body>
+</html>
